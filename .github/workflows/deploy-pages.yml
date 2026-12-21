@@ -25,9 +25,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      - name: Generate /api/v1/status.json
+        uses: kreier/status-api/.github/actions/generate-status@main
+        with:
+          site_dir: 'demo'
+          build_type: 'static'
+          source_path: 'demo'
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
