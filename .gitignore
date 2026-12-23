@@ -2,3 +2,4 @@
 .obsidian/workspace*
 .obsidian/cache
 *.tmp
+.aider*
